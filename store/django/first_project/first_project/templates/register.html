@@ -1,0 +1,112 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký | Store</title>
+    <meta name="description" content="Tạo tài khoản Store để mua sắm nhanh hơn và theo dõi đơn hàng.">
+    <link rel="stylesheet" href="{% static 'css/vendor.css' %}">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/auth-pages.css' %}">
+</head>
+<body class="auth-body">
+    <header class="auth-header">
+        <a class="auth-logo" href="/">
+            <img src="{% static 'images/main-logo.png' %}" alt="Store">
+        </a>
+        <nav class="auth-nav" aria-label="Điều hướng chính">
+            <a href="/">Trang chủ</a>
+            <a href="{% url 'shop' %}">Cửa hàng</a>
+            <a href="{% url 'men' %}">Nam</a>
+            <a href="{% url 'woman' %}">Nữ</a>
+            <a href="{% url 'cart' %}">Giỏ hàng</a>
+        </nav>
+    </header>
+
+    <main class="auth-page">
+        <section class="auth-shell auth-shell-reverse" aria-labelledby="register-title">
+            <aside class="auth-showcase">
+                <span class="auth-eyebrow">New Collection</span>
+                <h1>Tạo tài khoản Store</h1>
+                <p>Lưu địa chỉ giao hàng, xem lịch sử mua hàng và nhận ưu đãi mới từ cửa hàng.</p>
+                <img src="{% static 'images/product-1.png' %}" alt="Sản phẩm nổi bật của Store" class="auth-hero-img auth-product-img">
+            </aside>
+
+            <section class="auth-card">
+                <div class="auth-card-header">
+                    <span class="auth-badge">Thành viên mới</span>
+                    <h2 id="register-title">Đăng ký</h2>
+                    <p>Tạo tài khoản mới bằng email. Không cần nghi lễ nhập môn, chỉ cần vài ô thông tin thôi.</p>
+                </div>
+
+                {% if messages %}
+                    <div class="auth-messages">
+                        {% for message in messages %}
+                            <p class="auth-success is-visible {{ message.tags }}">{{ message }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <form class="auth-form" id="registerForm" method="post" novalidate>
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ next }}">
+                    <div class="form-group">
+                        <label for="fullName">Họ và tên</label>
+                        <div class="input-wrap">
+                            <input type="text" id="fullName" name="full_name" placeholder="Nguyễn Văn A" autocomplete="name" required minlength="2">
+                        </div>
+                        <small class="form-error" id="fullNameError"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <div class="input-wrap">
+                            <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+                        </div>
+                        <small class="form-error" id="emailError"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Mật khẩu</label>
+                        <div class="input-wrap password-field">
+                            <input type="password" id="password" name="password" placeholder="Tối thiểu 6 ký tự" autocomplete="new-password" required minlength="6">
+                            <button type="button" class="password-toggle" aria-label="Hiện hoặc ẩn mật khẩu" data-toggle-password>
+                                <span class="eye-icon" aria-hidden="true"></span>
+                            </button>
+                        </div>
+                        <small class="form-error" id="passwordError"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Nhập lại mật khẩu</label>
+                        <div class="input-wrap password-field">
+                            <input type="password" id="confirmPassword" name="confirm_password" placeholder="Nhập lại mật khẩu" autocomplete="new-password" required minlength="6" data-match="password">
+                            <button type="button" class="password-toggle" aria-label="Hiện hoặc ẩn mật khẩu" data-toggle-password>
+                                <span class="eye-icon" aria-hidden="true"></span>
+                            </button>
+                        </div>
+                        <small class="form-error" id="confirmPasswordError"></small>
+                    </div>
+
+                    <label class="remember-check terms-check">
+                        <input type="checkbox" name="terms" required>
+                        <span>Tôi đồng ý với điều khoản sử dụng và chính sách bảo mật.</span>
+                    </label>
+                    <small class="form-error" id="termsError"></small>
+
+                    <button type="submit" class="auth-btn">
+                        <span class="btn-text">Tạo tài khoản</span>
+                        <span class="btn-loader" aria-hidden="true"></span>
+                    </button>
+
+                    <p class="auth-switch">Đã có tài khoản? <a href="{% url 'login' %}">Đăng nhập</a></p>
+                    <p class="auth-success" role="status" aria-live="polite"></p>
+                </form>
+            </section>
+        </section>
+    </main>
+
+    <script src="{% static 'js/auth-pages.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block body_block %}
+
+<main class="main">
+
+  <!-- Chi tiết sản phẩm -->
+  <section id="men-details" class="men-details section">
+    <div class="container">
+
+      <div class="row gy-4">
+        <div class="col-lg-8">
+          <img src="{{ accWoman.image }}" class="img-fluid" alt="{{ accWoman.descriptions }}" width="500px">
+        </div>
+
+        <div class="col-lg-4">
+          <div class="men-info">
+            <h3>{{ accWoman.name }}</h3>
+            <p>{{ accWoman.cost }}</p>
+              <p>{{ accWoman.descriptions }}</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Xem thêm -->
+  <section class="more-accWomans section">
+    <div class="container">
+      <h3>Xem thêm sản phẩm</h3>
+      <div class="row gy-4">
+        {% for acc in accWomans %}
+          <div class="col-lg-3 col-md-6 portfolio-item">
+               <a href="{% url 'woman_details' pk=acc.pk %}" class="details-link">
+                <img src="{{ acc.image}}"  alt="{{ acc.name }}"
+                  style="width:305px; height:350px; object-fit:cover;"
+                     class="img-fluid">
+                  <div class="woman-info">
+                  <h4>{{ acc.title }}</h4>
+                   </div>
+               </a>
+          </div>
+        {% empty %}
+          <p>Không có sản phẩm khác.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+</main>
+
+{% endblock %}

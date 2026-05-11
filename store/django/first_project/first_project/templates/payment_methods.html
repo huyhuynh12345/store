@@ -1,0 +1,127 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phương thức thanh toán | Store</title>
+    <link rel="stylesheet" href="{% static 'css/normalize.css' %}">
+    <link rel="stylesheet" href="{% static 'css/vendor.css' %}">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/support-payment.css' %}">
+</head>
+<body>
+    <header class="sp-header">
+        <div class="sp-container sp-navbar">
+            <a href="/" class="sp-logo">Store</a>
+            <nav class="sp-nav">
+                <a href="/">Trang chủ</a>
+                <a href="/shop/">Sản phẩm</a>
+                <a href="{% url 'customer_support' %}">Hỗ trợ</a>
+                <a href="{% url 'payment_methods' %}" class="active">Thanh toán</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="sp-hero payment-hero">
+            <div class="sp-container">
+                <span class="sp-eyebrow">Payment</span>
+                <h1>Phương thức thanh toán</h1>
+                <p>Store hỗ trợ nhiều cách thanh toán để bạn đặt hàng dễ dàng, an toàn và ít phải nhăn mặt trước màn hình hơn.</p>
+            </div>
+        </section>
+
+        <section class="sp-section">
+            <div class="sp-container">
+                <div class="sp-section-title">
+                    <span>Thanh toán linh hoạt</span>
+                    <h2>Các phương thức đang hỗ trợ</h2>
+                </div>
+
+                <div class="sp-grid sp-grid-3">
+                    <article class="sp-card payment-card">
+                        <div class="sp-icon">₫</div>
+                        <h3>Thanh toán khi nhận hàng</h3>
+                        <p>Nhận hàng, kiểm tra sản phẩm và thanh toán trực tiếp cho nhân viên giao hàng.</p>
+                        <span class="sp-tag">COD</span>
+                    </article>
+
+                    <article class="sp-card payment-card">
+                        <div class="sp-icon">▣</div>
+                        <h3>Chuyển khoản ngân hàng</h3>
+                        <p>Chuyển khoản trước để đơn hàng được xác nhận nhanh hơn.</p>
+                        <ul class="sp-bank-list">
+                            <li><strong>Ngân hàng:</strong> Vietcombank</li>
+                            <li><strong>Số tài khoản:</strong> 123456789</li>
+                            <li><strong>Chủ tài khoản:</strong> STORE FASHION</li>
+                        </ul>
+                    </article>
+
+                    <article class="sp-card payment-card">
+                        <div class="sp-icon">◈</div>
+                        <h3>Ví điện tử</h3>
+                        <p>Hỗ trợ thanh toán qua ví điện tử như Momo, ZaloPay hoặc VNPay nếu store của bạn đã tích hợp.</p>
+                        <span class="sp-tag">Online</span>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="sp-section sp-muted">
+            <div class="sp-container sp-two-column">
+                <div>
+                    <span class="sp-eyebrow dark">Lưu ý</span>
+                    <h2>Khi thanh toán chuyển khoản</h2>
+                    <p class="sp-lead">Để đơn hàng được xử lý nhanh, vui lòng nhập đúng nội dung chuyển khoản. Một chi tiết nhỏ, nhưng máy móc thì rất thích bắt bẻ.</p>
+                </div>
+
+                <div class="sp-note-box">
+                    <h3>Nội dung chuyển khoản đề xuất</h3>
+                    <p><strong>SDT + MaDonHang</strong></p>
+                    <p>Ví dụ: <strong>0987654321 DH1024</strong></p>
+                    <ul>
+                        <li>Kiểm tra kỹ số tài khoản trước khi chuyển.</li>
+                        <li>Giữ lại ảnh giao dịch để đối chiếu khi cần.</li>
+                        <li>Đơn hàng sẽ được xử lý sau khi thanh toán được xác nhận.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="sp-section">
+            <div class="sp-container">
+                <div class="sp-section-title">
+                    <span>Quy trình</span>
+                    <h2>Thanh toán và xác nhận đơn hàng</h2>
+                </div>
+
+                <div class="sp-steps horizontal">
+                    <div class="sp-step">
+                        <span>01</span>
+                        <div>
+                            <h3>Chọn sản phẩm</h3>
+                            <p>Thêm sản phẩm vào giỏ hàng và kiểm tra lại size, màu, số lượng.</p>
+                        </div>
+                    </div>
+                    <div class="sp-step">
+                        <span>02</span>
+                        <div>
+                            <h3>Chọn thanh toán</h3>
+                            <p>Chọn COD, chuyển khoản hoặc ví điện tử tùy nhu cầu.</p>
+                        </div>
+                    </div>
+                    <div class="sp-step">
+                        <span>03</span>
+                        <div>
+                            <h3>Xác nhận đơn</h3>
+                            <p>Store xác nhận đơn hàng và tiến hành chuẩn bị giao hàng.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

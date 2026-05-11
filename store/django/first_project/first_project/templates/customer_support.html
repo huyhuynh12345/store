@@ -1,0 +1,144 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hỗ trợ khách hàng | Store</title>
+    <meta name="description" content="Liên hệ hỗ trợ khách hàng Store về sản phẩm, đơn hàng, thanh toán, vận chuyển và đổi trả.">
+
+    <link rel="stylesheet" href="{% static 'css/vendor.css' %}">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/auth-pages.css' %}">
+</head>
+
+<body class="auth-body">
+    <header class="auth-header">
+        <a class="auth-logo" href="/">
+            <img src="{% static 'images/main-logo.png' %}" alt="Store">
+        </a>
+
+        <nav class="auth-nav" aria-label="Điều hướng chính">
+            <a href="/">Trang chủ</a>
+            <a href="/shop/">Cửa hàng</a>
+            <a href="/men/">Nam</a>
+            <a href="/woman/">Nữ</a>
+            <a href="/cart/">Giỏ hàng</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="sp-hero support-hero">
+            <div class="sp-container">
+                <span class="sp-eyebrow">Customer care</span>
+                <h1>Hỗ trợ khách hàng</h1>
+                <p>Chúng tôi hỗ trợ bạn từ lúc chọn sản phẩm, đặt hàng, thanh toán cho đến đổi trả. Vì mua sắm nên vui, không nên giống giải một bài toán lỗi server.</p>
+            </div>
+        </section>
+
+        <section class="sp-section">
+            <div class="sp-container">
+                <div class="sp-section-title">
+                    <span>Liên hệ nhanh</span>
+                    <h2>Cần hỗ trợ? Chọn kênh phù hợp</h2>
+                </div>
+
+                <div class="sp-grid sp-grid-3">
+                    <article class="sp-card">
+                        <div class="sp-icon">☎</div>
+                        <h3>Hotline</h3>
+                        <p>Gọi trực tiếp để được tư vấn sản phẩm, trạng thái đơn hàng hoặc đổi trả.</p>
+                        <strong>0123 456 789</strong>
+                        <small>8:00 - 21:00, tất cả các ngày</small>
+                    </article>
+
+                    <article class="sp-card">
+                        <div class="sp-icon">✉</div>
+                        <h3>Email hỗ trợ</h3>
+                        <p>Gửi thông tin đơn hàng hoặc vấn đề bạn gặp phải, đội ngũ hỗ trợ sẽ phản hồi sớm.</p>
+                        <strong>support@store.com</strong>
+                        <small>Phản hồi trong vòng 24 giờ</small>
+                    </article>
+
+                    <article class="sp-card">
+                        <div class="sp-icon">⌖</div>
+                        <h3>Cửa hàng</h3>
+                        <p>Đến trực tiếp cửa hàng để thử sản phẩm, đổi size hoặc được tư vấn phong cách.</p>
+                        <strong>123 Nguyễn Trãi, Hà Nội</strong>
+                        <small>Thứ 2 - Chủ nhật</small>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="sp-section sp-muted">
+            <div class="sp-container sp-two-column">
+                <div>
+                    <span class="sp-eyebrow dark">Quy trình hỗ trợ</span>
+                    <h2>Store xử lý yêu cầu như thế nào?</h2>
+                    <p class="sp-lead">Bạn gửi yêu cầu, chúng tôi kiểm tra thông tin, xác nhận hướng xử lý và cập nhật kết quả. Nghe đơn giản vì nó nên đơn giản.</p>
+                </div>
+
+                <div class="sp-steps">
+                    <div class="sp-step">
+                        <span>01</span>
+                        <div>
+                            <h3>Tiếp nhận yêu cầu</h3>
+                            <p>Gửi mã đơn hàng, số điện thoại đặt hàng và nội dung cần hỗ trợ.</p>
+                        </div>
+                    </div>
+
+                    <div class="sp-step">
+                        <span>02</span>
+                        <div>
+                            <h3>Kiểm tra thông tin</h3>
+                            <p>Đội ngũ hỗ trợ kiểm tra đơn hàng, thanh toán, vận chuyển hoặc sản phẩm.</p>
+                        </div>
+                    </div>
+
+                    <div class="sp-step">
+                        <span>03</span>
+                        <div>
+                            <h3>Phản hồi kết quả</h3>
+                            <p>Store liên hệ lại với hướng xử lý rõ ràng qua điện thoại hoặc email.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="sp-section">
+            <div class="sp-container">
+                <div class="sp-section-title">
+                    <span>FAQ</span>
+                    <h2>Câu hỏi thường gặp</h2>
+                </div>
+
+                <div class="sp-faq-list">
+                    <details class="sp-faq" open>
+                        <summary>Tôi có thể đổi trả hàng không?</summary>
+                        <p>Có. Bạn có thể đổi trả trong vòng 7 ngày nếu sản phẩm còn nguyên tem, nhãn, chưa qua sử dụng và có hóa đơn hoặc thông tin đơn hàng.</p>
+                    </details>
+
+                    <details class="sp-faq">
+                        <summary>Bao lâu thì tôi nhận được hàng?</summary>
+                        <p>Thời gian giao hàng thường từ 2 - 5 ngày tùy khu vực. Các khu vực xa có thể cần thêm thời gian.</p>
+                    </details>
+
+                    <details class="sp-faq">
+                        <summary>Tôi có được kiểm tra hàng trước khi thanh toán không?</summary>
+                        <p>Có. Với đơn hàng thanh toán khi nhận hàng, bạn có thể kiểm tra sản phẩm trước khi thanh toán cho đơn vị vận chuyển.</p>
+                    </details>
+
+                    <details class="sp-faq">
+                        <summary>Làm sao để theo dõi đơn hàng?</summary>
+                        <p>Bạn có thể liên hệ hotline hoặc email hỗ trợ và cung cấp số điện thoại đặt hàng để được kiểm tra trạng thái đơn.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="{% static 'js/auth-pages.js' %}"></script>
+</body>
+</html>

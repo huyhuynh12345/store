@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block body_block %}
+
+<div class="container my-5">
+
+    <!-- Reset Orders Button -->
+    <div class="d-flex justify-content-end mb-4">
+        <form action="{% url 'reset_orders' %}" method="post" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger btn-sm">Reset Orders</button>
+        </form>
+    </div>
+
+    <!-- Pending Orders -->
+    <h2 class="mb-3 text-primary">Đơn đang xử lý</h2>
+    {% if orders_pending %}
+        <div class="row g-4">
+            {% for order in orders_pending %}
+                <div class="col-md-6">
+                    <div class="card shadow-sm border-primary h-100">
+                        <div class="card-header bg-primary text-white">
+                            Đơn #{{ order.id }} - {{ order.created_at|date:"d M Y, H:i" }}
+                        </div>
+                        <div class="card-body">
+                            <p><strong>Tổng:</strong> {{ order.total_price }} VND</p>
+                            <ul class="list-group list-group-flush">
+                                {% for item in order.items.all %}
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        {{ item.name }} x {{ item.quantity }}
+                                        <span>{{ item.cost }} VND</span>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="text-muted">Không có đơn nào đang xử lý.</p>
+    {% endif %}
+
+    <hr class="my-5">
+
+    <!-- Completed Orders -->
+    <h2 class="mb-3 text-success">Đơn đã nhận</h2>
+    {% if orders_completed %}
+        <div class="row g-4">
+            {% for order in orders_completed %}
+                <div class="col-md-6">
+                    <div class="card shadow-sm border-success h-100">
+                        <div class="card-header bg-success text-white">
+                            Đơn #{{ order.id }} - {{ order.created_at|date:"d M Y, H:i" }}
+                        </div>
+                        <div class="card-body">
+                            <p><strong>Tổng:</strong> {{ order.total_price }} VND</p>
+                            <ul class="list-group list-group-flush mb-3">
+                                {% for item in order.items.all %}
+                                    <li class="list-group-item">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span>{{ item.name }} x {{ item.quantity }}</span>
+                                            <span>{{ item.cost }} VND</span>
+                                        </div>
+                                        {% if not item.reviewed %}
+                                            <form method="post" action="{% url 'review_item' item.id %}" class="mt-2">
+                                                {% csrf_token %}
+                                                <div class="mb-2">
+                                                    <input type="number" name="rating" min="1" max="5" class="form-control form-control-sm" placeholder="1-5 sao">
+                                                </div>
+                                                <div class="mb-2">
+                                                    <textarea name="review" class="form-control form-control-sm" rows="2" placeholder="Viết đánh giá"></textarea>
+                                                </div>
+                                                <button type="submit" class="btn btn-sm btn-primary">Gửi đánh giá</button>
+                                            </form>
+                                        {% else %}
+                                            <div class="mt-2">
+                                                <strong>Đánh giá:</strong> {{ item.rating }} sao
+                                                <p>{{ item.review }}</p>
+                                            </div>
+                                        {% endif %}
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="text-muted">Chưa có đơn nào đã nhận.</p>
+    {% endif %}
+
+</div>
+{% endblock %}

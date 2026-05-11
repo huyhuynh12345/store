@@ -1,0 +1,224 @@
+{% extends 'base.html' %}
+
+{% load static %}
+{% block body_block %}
+
+
+<link rel="stylesheet" href="{% static 'css/member_offers.css' %}">
+
+<main class="member-page">
+  <section class="member-hero">
+    <div class="container position-relative">
+      <div class="row align-items-center">
+        <div class="col-lg-6">
+          <span class="member-eyebrow">Member Rewards</span>
+          <h1 class="member-title">Ưu đãi riêng cho <span>khách hàng thân thiết</span></h1>
+          <p class="member-lead">
+            Tích điểm sau mỗi đơn hàng, mở khóa hạng thành viên và dùng mã giảm giá độc quyền cho thời trang nam, nữ, áo khoác, phụ kiện và đồ thể thao.
+          </p>
+          <div class="member-hero-actions">
+            <a href="#coupon-list" class="member-btn-dark">Xem mã giảm giá</a>
+            <a href="#member-tiers" class="member-btn-light">Quyền lợi thành viên</a>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="member-visual">
+            <div class="member-visual-card">
+              <img src="{% static 'images/collection-banner.jpg' %}" alt="Bộ sưu tập thời trang ưu đãi">
+            </div>
+            <div class="member-floating-code">
+              <div class="member-code-label">Mã nổi bật hôm nay</div>
+              <div class="member-code-value">
+                <span>VIP20</span>
+                <button class="copy-btn" type="button">COPY</button>
+              </div>
+              <p class="mb-0 mt-3 text-muted">Giảm 20% cho thành viên từ hạng Gold.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="member-tiers" class="member-section">
+    <div class="container">
+      <div class="member-section-heading">
+        <span class="member-eyebrow">Hạng thành viên</span>
+        <h2>Mua càng đều, ưu đãi càng bớt keo kiệt.</h2>
+        <p>Thiết kế 3 hạng rõ ràng để người dùng hiểu ngay mình đang ở đâu, cần mua thêm bao nhiêu để lên hạng, và nhận được gì. Một việc đơn giản mà nhiều website vẫn làm như mê cung thuế.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <article class="tier-card">
+            <span class="tier-badge">Silver</span>
+            <h3>Thành viên mới</h3>
+            <p>Cho khách vừa đăng ký hoặc có tổng chi tiêu dưới 2.000.000đ.</p>
+            <ul class="tier-list">
+              <li>Tích 1 điểm cho mỗi 10.000đ</li>
+              <li>Mã chào mừng giảm 10%</li>
+              <li>Nhận thông báo sale sớm</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <article class="tier-card featured">
+            <span class="tier-badge">Gold</span>
+            <h3>Khách thân thiết</h3>
+            <p>Cho khách có tổng chi tiêu từ 2.000.000đ đến 5.000.000đ.</p>
+            <ul class="tier-list">
+              <li>Giảm thêm 15% mỗi tháng</li>
+              <li>Miễn phí vận chuyển từ 499.000đ</li>
+              <li>Ưu tiên đổi size trong 7 ngày</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <article class="tier-card">
+            <span class="tier-badge">Diamond</span>
+            <h3>Khách VIP</h3>
+            <p>Cho khách có tổng chi tiêu trên 5.000.000đ.</p>
+            <ul class="tier-list">
+              <li>Mã độc quyền giảm 20%</li>
+              <li>Quà sinh nhật theo tháng</li>
+              <li>Ưu tiên giữ hàng mới về</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="coupon-list" class="member-section member-section-soft">
+    <div class="container">
+      <div class="member-section-heading">
+        <span class="member-eyebrow">Mã giảm giá</span>
+        <h2>Voucher đang có thể dùng</h2>
+        <p>Phần này có thể render từ database sau này. Tạm thời để layout tĩnh trước cho đẹp, vì giao diện xấu thì chức năng hay cũng bị người dùng đối xử như nút “Skip Ads”.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <article class="coupon-card">
+            <div class="coupon-meta">
+              <span>Cho đơn từ 499.000đ</span>
+              <span>Còn 5 ngày</span>
+            </div>
+            <div class="coupon-discount">-10%</div>
+            <h3>Welcome Offer</h3>
+            <p>Dành cho khách hàng đăng ký tài khoản thành viên lần đầu.</p>
+            <div class="coupon-code-row">
+              <strong>NEW10</strong>
+              <button class="copy-btn" type="button">COPY</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <article class="coupon-card">
+            <div class="coupon-meta">
+              <span>Áp dụng áo khoác</span>
+              <span>Còn 9 ngày</span>
+            </div>
+            <div class="coupon-discount">-15%</div>
+            <h3>Jacket Deal</h3>
+            <p>Ưu đãi riêng cho danh mục áo khoác và bộ sưu tập mới.</p>
+            <div class="coupon-code-row">
+              <strong>JACKET15</strong>
+              <button class="copy-btn" type="button">COPY</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <article class="coupon-card">
+            <div class="coupon-meta">
+              <span>Gold / Diamond</span>
+              <span>Còn 12 ngày</span>
+            </div>
+            <div class="coupon-discount">-20%</div>
+            <h3>VIP Member</h3>
+            <p>Mã độc quyền cho thành viên có hạng cao trong tháng này.</p>
+            <div class="coupon-code-row">
+              <strong>VIP20</strong>
+              <button class="copy-btn" type="button">COPY</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="member-section">
+    <div class="container">
+      <div class="member-band">
+        <span class="member-eyebrow">Điểm tích lũy</span>
+        <h2>Bạn còn 640.000đ để lên hạng Gold</h2>
+        <p>Theo dõi tiến trình thành viên ngay trong trang ưu đãi giúp khách có lý do mua tiếp, một phát minh nguy hiểm nhưng hợp pháp của ngành thương mại điện tử.</p>
+        <div class="progress-shell" aria-label="Tiến trình lên hạng">
+          <div class="progress-fill"></div>
+        </div>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <a href="/shop/" class="member-btn-light">Mua sắm ngay</a>
+          <a href="/cart/" class="member-btn-dark">Xem giỏ hàng</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="member-section pt-0">
+    <div class="container">
+      <div class="row g-5 align-items-start">
+        <div class="col-lg-5">
+          <div class="member-section-heading mb-0">
+            <span class="member-eyebrow">Cách sử dụng</span>
+            <h2>Dùng mã không cần suy nghĩ quá nhiều.</h2>
+            <p>Luồng nên rõ: chọn mã, copy, nhập ở trang thanh toán, hệ thống kiểm tra điều kiện và trừ tiền.</p>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="member-steps">
+            <div class="step-card">
+              <div>
+                <h4>Đăng nhập tài khoản</h4>
+                <p>Hệ thống xác định hạng thành viên và danh sách mã phù hợp.</p>
+              </div>
+            </div>
+            <div class="step-card">
+              <div>
+                <h4>Chọn mã muốn dùng</h4>
+                <p>Khách bấm copy mã hoặc chọn trực tiếp từ giao diện voucher.</p>
+              </div>
+            </div>
+            <div class="step-card">
+              <div>
+                <h4>Áp dụng ở trang thanh toán</h4>
+                <p>Kiểm tra đơn tối thiểu, ngày hết hạn, danh mục áp dụng và hạng thành viên.</p>
+              </div>
+            </div>
+            <div class="step-card">
+              <div>
+                <h4>Hoàn tất đơn hàng</h4>
+                <p>Điểm tích lũy được cộng sau khi đơn hàng thành công.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  document.querySelectorAll('.copy-btn').forEach(function(button) {
+    button.addEventListener('click', function() {
+      var code = button.parentElement.querySelector('strong, span').innerText.trim();
+      navigator.clipboard.writeText(code);
+      button.innerText = 'DONE';
+      setTimeout(function() { button.innerText = 'COPY'; }, 1200);
+    });
+  });
+</script>
+{% endblock %}

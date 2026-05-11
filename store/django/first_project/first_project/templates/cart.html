@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block body_block %}
+<!-- Hero Section -->
+<div class="hero py-5" style="background: linear-gradient(135deg, #ffa500, #ff4500);">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <h1 class="display-4 fw-bold mb-3">Thời trang & Phong cách</h1>
+        <p class="fs-5 text-muted mb-4">Khám phá bộ sưu tập thời trang mới nhất, hợp xu hướng, chất lượng cao.</p>
+        <a href="{% url 'shop' %}" class="btn btn-dark btn-lg">Mua ngay</a>
+      </div>
+      <div class="col-lg-6 text-center">
+        <img src="{% static 'images/fashion-hero.png' %}" alt="Thời trang" class="img-fluid rounded shadow" style="max-height:400px;">
+      </div>
+    </div>
+  </div>
+</div>
+<div class="untree_co-section before-footer-section">
+  <div class="container">
+    {% if cart %}
+    <div class="row mb-5">
+      <form class="col-md-12" method="post">
+        {% csrf_token %}
+        <div class="site-blocks-table">
+          <table class="table">
+            <thead>
+              <tr>
+                <th class="product-thumbnail">Hình ảnh</th>
+                <th class="product-name">Sản phẩm</th>
+                <th class="product-price">Giá</th>
+                <th class="product-quantity">Số lượng</th>
+                <th class="product-total">Tổng</th>
+                <th class="product-remove">Xóa</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for item in cart %}
+              <tr>
+                <td class="product-thumbnail">
+                  <img src="{{ item.product.image }}" alt="{{ item.product.name }}" class="img-fluid" style="width:100px; height:100px; object-fit:cover;">
+                </td>
+                <td class="product-name">
+                  <h2 class="h5 text-black">{{ item.product.name }}</h2>
+                </td>
+                <td>${{ item.product.cost }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>${{ item.total_cost }}</td>
+                <td>
+                       <a href="{% url 'remove' model_name=item.model_name product_id=item.product.id %}"><i class="bi bi-dash"></i></a>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </form>
+    </div>
+
+    <div class="row">
+      <div class="col-md-6">
+        <div class="row mb-5">
+          <div class="col-md-6 mb-3 mb-md-0">
+            <a href="{% url 'shop' %}" class="btn btn-outline-black btn-sm btn-block">Tiếp tục mua hàng</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 pl-5">
+        <div class="row justify-content-end">
+          <div class="col-md-7">
+            <div class="row">
+              <div class="col-md-12 text-right border-bottom mb-5">
+                <h3 class="text-black h4 text-uppercase">Tổng giỏ hàng</h3>
+              </div>
+            </div>
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <span class="text-black">Tổng cộng</span>
+              </div>
+              <div class="col-md-6 text-right">
+                <strong class="text-black">
+                    ${{ total_price }}
+                </strong>
+              </div>
+            </div>
+            <div class="row">
+              <a href="{% url 'buy' %}" class="btn btn-black btn-lg py-3 btn-block">Thanh toán</a>
+
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {% else %}
+      <p class="text-center fs-4 mt-5">🛒 Giỏ hàng của bạn đang trống.</p>
+    {% endif %}
+
+  </div>
+</div>
+
+{% endblock %}
